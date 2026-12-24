@@ -7,7 +7,10 @@ const cors = require('cors');
 const app = express();
 const port = 3000;
 // Your connection string with the new password
-const mongoUri = 'mongodb+srv://greatstack:Pushkar@cluster0.qmjdgql.mongodb.net/';
+const mongoUri = process.env.MONGODB_URI;
+if (!mongoUri) {
+    throw new Error('MONGODB_URI environment variable is required');
+}
 const dbName = 'blogDB'; // You can name your database anything
 const postsCollectionName = 'posts';
 
